@@ -1,0 +1,53 @@
+# ── Normal desktop login at boot (non-SSH noise, should be ignored) ──────
+Aug 17 08:55:01 lakshmi-VirtualBox systemd-logind[591]: New seat seat0.
+Aug 17 08:55:24 lakshmi-VirtualBox gdm-autologin]: pam_unix(gdm-autologin:session): session opened for user lakshmi(uid=1000) by (uid=0)
+Aug 17 08:55:24 lakshmi-VirtualBox systemd-logind[591]: New session 1 of user lakshmi.
+
+# ── ATTACKER 1: 185.220.101.45 (Tor exit node) ───────────────────────────
+# 10 failed attempts in 30 seconds → BRUTE_FORCE HIGH
+Aug 17 09:01:01 lakshmi-VirtualBox sshd[3001]: Failed password for root from 185.220.101.45 port 49813 ssh2
+Aug 17 09:01:03 lakshmi-VirtualBox sshd[3002]: Failed password for root from 185.220.101.45 port 49814 ssh2
+Aug 17 09:01:05 lakshmi-VirtualBox sshd[3003]: Failed password for invalid user admin from 185.220.101.45 port 49815 ssh2
+Aug 17 09:01:07 lakshmi-VirtualBox sshd[3004]: Failed password for root from 185.220.101.45 port 49816 ssh2
+Aug 17 09:01:09 lakshmi-VirtualBox sshd[3005]: Failed password for invalid user ubuntu from 185.220.101.45 port 49817 ssh2
+Aug 17 09:01:11 lakshmi-VirtualBox sshd[3006]: Failed password for root from 185.220.101.45 port 49818 ssh2
+Aug 17 09:01:13 lakshmi-VirtualBox sshd[3007]: Failed password for invalid user deploy from 185.220.101.45 port 49819 ssh2
+Aug 17 09:01:15 lakshmi-VirtualBox sshd[3008]: Failed password for root from 185.220.101.45 port 49820 ssh2
+Aug 17 09:01:17 lakshmi-VirtualBox sshd[3009]: Failed password for root from 185.220.101.45 port 49821 ssh2
+Aug 17 09:01:19 lakshmi-VirtualBox sshd[3010]: Failed password for root from 185.220.101.45 port 49822 ssh2
+
+# ── ATTACKER 2: 103.21.244.0 (credential stuffing — invalid usernames) ───
+# 5 invalid user attempts → BRUTE_FORCE MEDIUM
+Aug 17 09:05:10 lakshmi-VirtualBox sshd[3020]: Invalid user pi from 103.21.244.0 port 52341
+Aug 17 09:05:11 lakshmi-VirtualBox sshd[3020]: Failed password for invalid user pi from 103.21.244.0 port 52341 ssh2
+Aug 17 09:05:12 lakshmi-VirtualBox sshd[3021]: Invalid user oracle from 103.21.244.0 port 52342
+Aug 17 09:05:13 lakshmi-VirtualBox sshd[3021]: Failed password for invalid user oracle from 103.21.244.0 port 52342 ssh2
+Aug 17 09:05:14 lakshmi-VirtualBox sshd[3022]: Invalid user postgres from 103.21.244.0 port 52343
+Aug 17 09:05:15 lakshmi-VirtualBox sshd[3022]: Failed password for invalid user postgres from 103.21.244.0 port 52343 ssh2
+Aug 17 09:05:16 lakshmi-VirtualBox sshd[3023]: Invalid user hadoop from 103.21.244.0 port 52344
+Aug 17 09:05:17 lakshmi-VirtualBox sshd[3023]: Failed password for invalid user hadoop from 103.21.244.0 port 52344 ssh2
+Aug 17 09:05:18 lakshmi-VirtualBox sshd[3024]: Invalid user ftpuser from 103.21.244.0 port 52345
+Aug 17 09:05:19 lakshmi-VirtualBox sshd[3024]: Failed password for invalid user ftpuser from 103.21.244.0 port 52345 ssh2
+
+# ── ATTACKER 3: 45.33.32.156 (Shodan scanner IP) — COMPROMISE ────────────
+# 6 failures then SUCCESS from same IP → BRUTE_FORCE MEDIUM + COMPROMISE CRITICAL
+Aug 17 09:10:30 lakshmi-VirtualBox sshd[3040]: Failed password for root from 45.33.32.156 port 58901 ssh2
+Aug 17 09:10:31 lakshmi-VirtualBox sshd[3041]: Failed password for root from 45.33.32.156 port 58902 ssh2
+Aug 17 09:10:32 lakshmi-VirtualBox sshd[3042]: Failed password for root from 45.33.32.156 port 58903 ssh2
+Aug 17 09:10:33 lakshmi-VirtualBox sshd[3043]: Failed password for root from 45.33.32.156 port 58904 ssh2
+Aug 17 09:10:34 lakshmi-VirtualBox sshd[3044]: Failed password for root from 45.33.32.156 port 58905 ssh2
+Aug 17 09:10:35 lakshmi-VirtualBox sshd[3045]: Failed password for root from 45.33.32.156 port 58906 ssh2
+Aug 17 09:10:36 lakshmi-VirtualBox sshd[3046]: Accepted password for root from 45.33.32.156 port 58907 ssh2
+
+# ── ATTACKER 4: 192.241.153.46 — BELOW THRESHOLD (slow, spread-out attempts)
+# 3 attempts each 90 seconds apart — window is 60s → should NOT trigger alert
+Aug 17 09:20:00 lakshmi-VirtualBox sshd[3060]: Failed password for deploy from 192.241.153.46 port 44001 ssh2
+Aug 17 09:21:30 lakshmi-VirtualBox sshd[3061]: Failed password for deploy from 192.241.153.46 port 44002 ssh2
+Aug 17 09:23:00 lakshmi-VirtualBox sshd[3062]: Failed password for deploy from 192.241.153.46 port 44003 ssh2
+
+# ── LEGITIMATE login (should produce NO alert) ────────────────────────────
+Aug 17 09:30:01 lakshmi-VirtualBox sshd[3070]: Accepted password for lakshmi from 192.168.1.50 port 22222 ssh2
+
+# ── More noise — non-SSH events (should be ignored by all patterns) ───────
+Aug 17 09:30:05 lakshmi-VirtualBox sudo: lakshmi : TTY=pts/0 ; PWD=/home/lakshmi ; USER=root ; COMMAND=/usr/bin/apt update
+Aug 17 09:30:05 lakshmi-VirtualBox sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
